@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Passe">
+<meta name="theme-color" content="#0d1012">
+<link rel="apple-touch-icon" href="icons/afficheur-180.png">
+<link rel="manifest" href="manifest-afficheur.json">
+<title>Passe-plat · Afficheur</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="aff">
+  <header><span class="heure" id="heure">--:--</span><span class="last" id="last"></span><span id="conn" class="conn">…</span></header>
+  <section class="tuiles n1" id="tuiles" aria-live="assertive"></section>
+  <footer class="prepa"><span class="lbl">En prépa</span><div class="chips" id="chips"></div></footer>
+</main>
+<div class="son" id="son">
+  <button type="button" id="btn-son">Démarrer l'afficheur</button>
+  <p>Ce toucher active le son quand une table passe au vert. Pense à régler l'iPhone sur « Verrouillage automatique : Jamais ».</p>
+</div>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/afficheur.js"></script>
+</body>
+</html>

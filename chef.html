@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chef">
+<meta name="theme-color" content="#0d1012">
+<link rel="apple-touch-icon" href="icons/chef-180.png">
+<link rel="manifest" href="manifest-chef.json">
+<title>Passe-plat · Chef</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="chef">
+  <header><h1>Passe-plat · Chef</h1><span id="conn" class="conn">…</span></header>
+  <div class="servie" id="servie" aria-live="polite"></div>
+  <div class="saisie"><span>TABLE</span><output id="saisie" class="vide">--</output></div>
+  <div class="pave">
+    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+    <span></span><button type="button" data-k="0">0</button><button type="button" class="efface" data-k="del" aria-label="Effacer">⌫</button>
+    <div class="act">
+      <button type="button" class="btn-prep" id="btn-prep" disabled>En prépa</button>
+      <button type="button" class="btn-pret" id="btn-pret" disabled>PRÊT · Envoyer</button>
+    </div>
+  </div>
+  <section class="liste" id="liste" aria-live="polite"></section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/chef.js"></script>
+</body>
+</html>
