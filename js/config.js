@@ -8,7 +8,15 @@
 //  ici l'objet de configuration que Firebase te donne.
 // =============================================================
 
-var FIREBASE_CONFIG = null;
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB6uVta2-7I4SunGqjFo6pX4BZb1PWxwng",
+  authDomain: "afficheur-resto.firebaseapp.com",
+  databaseURL: "https://afficheur-resto-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "afficheur-resto",
+  storageBucket: "afficheur-resto.firebasestorage.app",
+  messagingSenderId: "832124689988",
+  appId: "1:832124689988:web:f4478a80e4c6ff4439e611"
+};
 /* Exemple :
 var FIREBASE_CONFIG = {
   apiKey: "AIza...",
