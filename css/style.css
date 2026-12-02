@@ -1,6 +1,7 @@
 /* Plan : écran de cuisine, un seul thème sombre (lisible de loin, peu éblouissant).
    Le vert et l'orange sont des signaux, pas des décorations. Police système pour marcher hors ligne. */
 :root{
+  --emp:#38bdf8; --emp-ink:#03202d;
   --bg:#0d1012; --panel:#171b1f; --panel2:#20262b; --line:#2b3238;
   --ink:#f2f4f5; --muted:#8b969e;
   --go:#22c55e; --go-ink:#04210f;
@@ -70,6 +71,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .aff .last{justify-self:center;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 14px;line-height:1.3}
 .last>span,.servie>*{display:inline-block;vertical-align:middle;margin:0 6px}
 .lbl-s,.last .lbl,.servie .lbl{font:700 12px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.last .der{white-space:nowrap}
 .last .der b{font-size:28px;font-weight:900;margin-right:8px;vertical-align:middle;font-variant-numeric:tabular-nums}
 .last .ilya,.last .avant,.last .rien,.servie .avant{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .servie{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px;line-height:1.4}
@@ -127,3 +129,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .demo .cadre h2{margin:0;font:700 13px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .demo iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:22px;background:var(--bg)}
 @media (max-width:760px){.demo{grid-template-columns:1fr;grid-template-rows:640px 420px;height:auto}}
+
+/* ================= À EMPORTER ================= */
+.pave .emp-key{font-size:17px;font-weight:800;color:var(--emp);border:2px solid transparent}
+.pave .emp-key.on{background:var(--emp);color:var(--emp-ink)}
+.saisie span.emp{color:var(--emp)}
+.ligne .t.emp{color:var(--emp);font-size:26px;line-height:1}
+.ligne .t.emp small{display:block;font:800 12px var(--mono);letter-spacing:.08em}
+.tuile.emp{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.0) 0 18px,rgba(255,255,255,.14) 18px 36px);box-shadow:inset 0 0 0 5px var(--emp)}
+.tuile.emp .lbl{color:var(--emp-ink);opacity:1;background:var(--emp);justify-self:start;padding:2px 8px;border-radius:6px}
+.tuile.emp.retard{box-shadow:inset 0 0 0 5px #fff}
+.prepa .chip.emp{background:var(--emp);color:var(--emp-ink)}

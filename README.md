@@ -2,7 +2,7 @@
 
 Deux pages web qui communiquent :
 
-- **`chef.html`** (iPhone du chef) : il tape la table, puis **En prépa** (orange) ou **PRÊT · Envoyer** (vert). Dans la liste, **Prêt ✓** fait passer une table orange au vert.
+- **`chef.html`** (iPhone du chef) : il tape la table, puis **En prépa** (orange) ou **PRÊT · Envoyer** (vert). Dans la liste, **Prêt ✓** fait passer une table orange au vert. La touche **À emp.** marque une commande à emporter (numéro facultatif) : elle apparaît en bleu rayé sur l'afficheur.
 - **`afficheur.html`** (vieil iPhone au passe) : les tables vertes en très gros, la plus ancienne d'abord, avec un chrono. La tuile devient rouge après 3 minutes. Le serveur la touche quand il part avec les plats. Les tables en préparation sont listées en bas.
 - **Dernière servie** : en haut de l'afficheur et sur l'écran du chef, avec le temps écoulé et les 3 précédentes (en cas de trou de mémoire).
 - **`demo.html`** : les deux écrans côte à côte sur un ordinateur.

@@ -92,10 +92,12 @@
       var attente = now - t.readyAt;
       var el = document.createElement("button"); el.type = "button";
       el.className = "tuile" + (attente > ALERTE_SECONDES * 1000 ? " retard" : "") + (nouveaux[t.id] ? " nouveau" : "");
-      el.setAttribute("aria-label", "Table " + t.table + ", toucher quand les plats partent");
+      el.setAttribute("aria-label", nomTicket(t) + ", toucher quand les plats partent");
+      if (t.emporter) el.className += " emp";
 
-      var lbl = document.createElement("div"); lbl.className = "lbl"; lbl.textContent = i === 0 ? "À SERVIR" : "ENSUITE";
-      var num = document.createElement("div"); num.className = "num"; num.textContent = t.table;
+      var lbl = document.createElement("div"); lbl.className = "lbl"; lbl.textContent = t.emporter ? (i === 0 ? "À EMPORTER · AU COMPTOIR" : "À EMPORTER") : (i === 0 ? "À SERVIR" : "ENSUITE");
+      var num = document.createElement("div"); num.className = "num";
+      num.textContent = t.table || "EMP";
       var pied = document.createElement("div"); pied.className = "pied";
       var a = document.createElement("span"); a.textContent = "Prêt depuis " + formatDuree(attente);
       pied.appendChild(a);
@@ -110,7 +112,7 @@
       el.addEventListener("click", function () {
         var copie = JSON.parse(JSON.stringify(Store.get().tickets[t.id]));
         var hk = Store.remove(t.id, true);
-        Toast.show("Table " + t.table + " servie", function () { Store.restore(t.id, copie, hk); });
+        Toast.show("Parti : " + nomTicket(t), function () { Store.restore(t.id, copie, hk); });
       });
       zone.appendChild(el);
     });
@@ -122,7 +124,7 @@
       chips.appendChild(r);
     }
     prep.forEach(function (t) {
-      var ch = document.createElement("span"); ch.className = "chip"; ch.textContent = t.table;
+      var ch = document.createElement("span"); ch.className = "chip" + (t.emporter ? " emp" : ""); ch.textContent = t.emporter ? courtTicket(t) : t.table;
       chips.appendChild(ch);
     });
 
@@ -141,14 +143,14 @@
       return;
     }
     var main = document.createElement("span"); main.className = "der";
-    var b = document.createElement("b"); b.textContent = "T" + h[0].table;
+    var b = document.createElement("b"); b.textContent = courtTicket(h[0]);
     var il = document.createElement("span"); il.className = "ilya"; il.id = "ilya";
     il.textContent = "il y a " + formatDuree(Store.now() - h[0].at);
     main.appendChild(b); main.appendChild(il);
     last.appendChild(main);
     if (h.length > 1) {
       var av = document.createElement("span"); av.className = "avant";
-      av.textContent = "avant : " + h.slice(1, 4).map(function (x) { return "T" + x.table; }).join(" · ");
+      av.textContent = "avant : " + h.slice(1, 4).map(courtTicket).join(" · ");
       last.appendChild(av);
     }
   }

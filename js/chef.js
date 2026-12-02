@@ -4,6 +4,9 @@
 (function () {
   var MAX = 3;
   var saisie = "";
+  var emporter = false;
+  var bEmp = document.getElementById("btn-emp");
+  var lblSaisie = document.getElementById("lbl-saisie");
   var out = document.getElementById("saisie");
   var bPrep = document.getElementById("btn-prep");
   var bPret = document.getElementById("btn-pret");
@@ -15,10 +18,16 @@
   function vibre() { if (navigator.vibrate) navigator.vibrate(15); }
 
   function majSaisie() {
-    out.textContent = saisie || "--";
+    out.textContent = saisie || (emporter ? "" : "--");
     out.className = saisie ? "" : "vide";
-    bPrep.disabled = bPret.disabled = !saisie;
+    lblSaisie.textContent = emporter ? "À EMPORTER" : "TABLE";
+    lblSaisie.className = emporter ? "emp" : "";
+    bEmp.className = "emp-key" + (emporter ? " on" : "");
+    bEmp.setAttribute("aria-pressed", emporter ? "true" : "false");
+    bPrep.disabled = bPret.disabled = !(saisie || emporter);
   }
+  function basculeEmporter() { emporter = !emporter; vibre(); majSaisie(); }
+  bEmp.addEventListener("click", basculeEmporter);
 
   // Pavé numérique
   var touches = document.querySelectorAll(".pave [data-k]");
@@ -33,10 +42,12 @@
   }
 
   function envoyer(status) {
-    if (!saisie) return;
-    Store.add(saisie, status);
-    Toast.show(status === "pret" ? "Table " + saisie + " envoyée en VERT" : "Table " + saisie + " en préparation");
+    if (!saisie && !emporter) return;
+    var t = { table: saisie, emporter: emporter };
+    Store.add(saisie, status, emporter);
+    Toast.show((status === "pret" ? "Envoyé en VERT : " : "En préparation : ") + nomTicket(t));
     saisie = "";
+    emporter = false;
     majSaisie();
   }
   bPrep.addEventListener("click", function () { envoyer("prep"); });
@@ -47,6 +58,7 @@
     if (/^[0-9]$/.test(e.key)) { if (saisie.length < MAX && !(saisie === "" && e.key === "0")) saisie += e.key; majSaisie(); }
     else if (e.key === "Backspace") { saisie = saisie.slice(0, -1); majSaisie(); }
     else if (e.key === "Enter") envoyer("pret");
+    else if (e.key === "e" || e.key === "E") basculeEmporter();
   });
 
   // Liste des tickets en cours
@@ -57,11 +69,11 @@
     var l = document.createElement("span"); l.className = "lbl"; l.textContent = "Dernière servie";
     servie.appendChild(l);
     var v = document.createElement("b");
-    v.textContent = h.length ? "T" + h[0].table + "  ·  il y a " + formatDuree(Store.now() - h[0].at) : "aucune";
+    v.textContent = h.length ? courtTicket(h[0]) + "  ·  il y a " + formatDuree(Store.now() - h[0].at) : "aucune";
     servie.appendChild(v);
     if (h.length > 1) {
       var av = document.createElement("span"); av.className = "avant";
-      av.textContent = "avant : " + h.slice(1, 4).map(function (x) { return "T" + x.table; }).join(" · ");
+      av.textContent = "avant : " + h.slice(1, 4).map(courtTicket).join(" · ");
       servie.appendChild(av);
     }
   }
@@ -88,7 +100,12 @@
       var row = document.createElement("div");
       row.className = "ligne " + t.status;
 
-      var num = document.createElement("div"); num.className = "t"; num.textContent = t.table;
+      var num = document.createElement("div"); num.className = "t" + (t.emporter ? " emp" : "");
+      if (t.emporter) {
+        var e1 = document.createElement("small"); e1.textContent = "EMP";
+        num.appendChild(e1);
+        if (t.table) num.appendChild(document.createTextNode(t.table));
+      } else num.textContent = t.table;
       var st = document.createElement("div"); st.className = "s";
       var b = document.createElement("b");
       b.textContent = t.status === "pret" ? "Prêt, au passe" : "En préparation";
@@ -107,11 +124,11 @@
       }
 
       var x = document.createElement("button"); x.type = "button"; x.className = "x";
-      x.setAttribute("aria-label", "Supprimer la table " + t.table); x.textContent = "✕";
+      x.setAttribute("aria-label", "Supprimer : " + nomTicket(t)); x.textContent = "✕";
       x.addEventListener("click", function () {
         var copie = JSON.parse(JSON.stringify(Store.get().tickets[t.id]));
         Store.remove(t.id, false);
-        Toast.show("Table " + t.table + " supprimée", function () { Store.restore(t.id, copie, null); });
+        Toast.show("Supprimé : " + nomTicket(t), function () { Store.restore(t.id, copie, null); });
       });
 
       row.appendChild(num); row.appendChild(st); row.appendChild(action); row.appendChild(x);
