@@ -115,7 +115,10 @@
         var o = document.createElement("div"); o.className = "ordre"; o.textContent = "#" + (i + 1);
         el.appendChild(o);
       }
-      el.appendChild(lbl); el.appendChild(num); el.appendChild(pied);
+      var tp = document.createElement("div");
+      tp.className = "type " + (t.type === "dessert" ? "dessert" : "plat");
+      tp.textContent = nomType(t).toUpperCase();
+      el.appendChild(lbl); el.appendChild(tp); el.appendChild(num); el.appendChild(pied);
 
       el.addEventListener("click", function () {
         var copie = JSON.parse(JSON.stringify(Store.get().tickets[t.id]));
@@ -133,6 +136,7 @@
     }
     prep.forEach(function (t) {
       var ch = document.createElement("span"); ch.className = "chip" + (t.emporter ? " emp" : ""); ch.textContent = t.emporter ? courtTicket(t) : t.table;
+      if (t.type === "dessert") { var dd = document.createElement("small"); dd.textContent = " dessert"; ch.appendChild(dd); ch.className += " dessert"; }
       chips.appendChild(ch);
     });
 

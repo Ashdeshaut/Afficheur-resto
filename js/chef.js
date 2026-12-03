@@ -5,6 +5,9 @@
   var MAX = 3;
   var saisie = "";
   var emporter = false;
+  var type = "plat";
+  var bPlat = document.getElementById("btn-plat");
+  var bDessert = document.getElementById("btn-dessert");
   var bEmp = document.getElementById("btn-emp");
   var lblSaisie = document.getElementById("lbl-saisie");
   var out = document.getElementById("saisie");
@@ -25,7 +28,13 @@
     bEmp.className = "emp-key" + (emporter ? " on" : "");
     bEmp.setAttribute("aria-pressed", emporter ? "true" : "false");
     bPrep.disabled = bPret.disabled = !(saisie || emporter);
+    bPlat.className = "type-plat" + (type === "plat" ? " on" : "");
+    bDessert.className = "type-dessert" + (type === "dessert" ? " on" : "");
+    bPlat.setAttribute("aria-pressed", type === "plat" ? "true" : "false");
+    bDessert.setAttribute("aria-pressed", type === "dessert" ? "true" : "false");
   }
+  bPlat.addEventListener("click", function () { type = "plat"; vibre(); majSaisie(); });
+  bDessert.addEventListener("click", function () { type = "dessert"; vibre(); majSaisie(); });
   function basculeEmporter() { emporter = !emporter; vibre(); majSaisie(); }
   bEmp.addEventListener("click", basculeEmporter);
 
@@ -43,11 +52,12 @@
 
   function envoyer(status) {
     if (!saisie && !emporter) return;
-    var t = { table: saisie, emporter: emporter };
-    Store.add(saisie, status, emporter);
+    var t = { table: saisie, emporter: emporter, type: type };
+    Store.add(saisie, status, emporter, type);
     Toast.show((status === "pret" ? "Envoyé en VERT : " : "En préparation : ") + nomTicket(t));
     saisie = "";
     emporter = false;
+    type = "plat";
     majSaisie();
   }
   bPrep.addEventListener("click", function () { envoyer("prep"); });
@@ -59,6 +69,7 @@
     else if (e.key === "Backspace") { saisie = saisie.slice(0, -1); majSaisie(); }
     else if (e.key === "Enter") envoyer("pret");
     else if (e.key === "e" || e.key === "E") basculeEmporter();
+    else if (e.key === "d" || e.key === "D") { type = type === "dessert" ? "plat" : "dessert"; majSaisie(); }
   });
 
   // Liste des tickets en cours
@@ -108,7 +119,8 @@
       } else num.textContent = t.table;
       var st = document.createElement("div"); st.className = "s";
       var b = document.createElement("b");
-      b.textContent = t.status === "pret" ? "Prêt, au passe" : "En préparation";
+      b.textContent = (t.status === "pret" ? "Prêt, au passe" : "En préparation");
+      if (t.type === "dessert") { var tg = document.createElement("span"); tg.className = "tag-dessert"; tg.textContent = "Dessert"; b.appendChild(tg); }
       st.appendChild(b);
       var tm = document.createElement("span");
       st.appendChild(tm);

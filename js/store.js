@@ -55,9 +55,9 @@ var Store = (function () {
       try { localStorage.setItem(this.key, JSON.stringify(state)); } catch (e) {}
       emit();
     },
-    add: function (table, status, emporter) {
+    add: function (table, status, emporter, type) {
       var now = Date.now();
-      state.tickets[uid()] = { table: table, emporter: !!emporter, status: status, createdAt: now, readyAt: status === "pret" ? now : 0 };
+      state.tickets[uid()] = { table: table, emporter: !!emporter, type: type || "plat", status: status, createdAt: now, readyAt: status === "pret" ? now : 0 };
       this.write();
     },
     setStatus: function (id, status) {
@@ -71,7 +71,7 @@ var Store = (function () {
       var hk = null;
       if (servie) {
         hk = uid();
-        state.historique[hk] = { table: t.table, emporter: !!t.emporter, at: Date.now() };
+        state.historique[hk] = { table: t.table, emporter: !!t.emporter, type: t.type || "plat", at: Date.now() };
         var keys = oldest(state.historique);
         while (keys.length > HISTO_MAX) delete state.historique[keys.shift()];
       }
@@ -108,8 +108,8 @@ var Store = (function () {
         base.on("value", function (snap) { state = normalize(snap.val()); emit(); });
       });
     },
-    add: function (table, status, emporter) {
-      this.base.child("tickets").push({ table: table, emporter: !!emporter, status: status, createdAt: this.TS, readyAt: status === "pret" ? this.TS : 0 });
+    add: function (table, status, emporter, type) {
+      this.base.child("tickets").push({ table: table, emporter: !!emporter, type: type || "plat", status: status, createdAt: this.TS, readyAt: status === "pret" ? this.TS : 0 });
     },
     setStatus: function (id, status) {
       this.base.child("tickets/" + id).update({ status: status, readyAt: status === "pret" ? this.TS : 0 });
@@ -120,7 +120,7 @@ var Store = (function () {
       up["tickets/" + id] = null;
       if (servie) {
         hk = this.base.child("historique").push().key;
-        up["historique/" + hk] = { table: t.table, emporter: !!t.emporter, at: this.TS };
+        up["historique/" + hk] = { table: t.table, emporter: !!t.emporter, type: t.type || "plat", at: this.TS };
         var keys = oldest(state.historique);
         while (keys.length >= HISTO_MAX) up["historique/" + keys.shift()] = null;
       }
@@ -171,14 +171,14 @@ var Store = (function () {
     onChange: function (fn) { listeners.push(fn); fn(state); },
     onConnection: function (fn) { connListeners.push(fn); fn(connected, engine ? engine.name : ""); },
     now: function () { return Date.now() + offset; },
-    add: function (table, status, emporter) { if (engine) engine.add(table, status, emporter); },
+    add: function (table, status, emporter, type) { if (engine) engine.add(table, status, emporter, type); },
     setStatus: function (id, status) { if (engine) engine.setStatus(id, status); },
     remove: function (id, servie) { return engine ? engine.remove(id, servie) : null; },
     restore: function (id, ticket, hk) { if (engine) engine.restore(id, ticket, hk); },
     // Tables servies, la plus récente d'abord
     servies: function () {
       var h = state.historique;
-      return oldest(h).reverse().map(function (k) { return { table: h[k].table, emporter: !!h[k].emporter, at: h[k].at || 0 }; });
+      return oldest(h).reverse().map(function (k) { return { table: h[k].table, emporter: !!h[k].emporter, type: h[k].type || "plat", at: h[k].at || 0 }; });
     },
     get: function () { return state; },
     // Liste triée : les plus anciens d'abord
@@ -187,7 +187,7 @@ var Store = (function () {
       for (var id in t) {
         if (!t.hasOwnProperty(id)) continue;
         if (status && t[id].status !== status) continue;
-        out.push({ id: id, table: t[id].table, emporter: !!t[id].emporter, status: t[id].status, createdAt: t[id].createdAt || 0, readyAt: t[id].readyAt || 0 });
+        out.push({ id: id, table: t[id].table, emporter: !!t[id].emporter, type: t[id].type || "plat", status: t[id].status, createdAt: t[id].createdAt || 0, readyAt: t[id].readyAt || 0 });
       }
       out.sort(function (a, b) {
         var ka = a.status === "pret" ? a.readyAt : a.createdAt;
@@ -202,9 +202,10 @@ var Store = (function () {
 // ---------- Petits outils communs ----------
 // Noms affichés : "Table 12", "À emporter 3", "T12", "EMP 3"
 function nomTicket(t) {
-  if (t.emporter) return "À emporter" + (t.table ? " " + t.table : "");
-  return "Table " + t.table;
+  var n = t.emporter ? "À emporter" + (t.table ? " " + t.table : "") : "Table " + t.table;
+  return n + (t.type === "dessert" ? " · Dessert" : " · Plat");
 }
+function nomType(t) { return t.type === "dessert" ? "Dessert" : "Plat"; }
 function courtTicket(t) {
   if (t.emporter) return "EMP" + (t.table ? " " + t.table : "");
   return "T" + t.table;

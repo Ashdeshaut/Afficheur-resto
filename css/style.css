@@ -6,6 +6,7 @@
   --ink:#f2f4f5; --muted:#8b969e;
   --go:#22c55e; --go-ink:#04210f;
   --prep:#f59e0b; --prep-ink:#2a1a00;
+  --dessert:#e879f9; --dessert-ink:#2b0430;
   --wait:#fb7a1e; --wait-ink:#2a1200;
   --late:#ef4444;
   --font:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -82,7 +83,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tuiles.n2{grid-template-columns:1fr 1fr;align-content:stretch}
 .tuiles.nN{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));grid-template-rows:minmax(0,1fr);grid-auto-rows:auto;align-content:stretch}
 .tuiles.nN .tuile{min-height:0;padding:8px 12px}
-.tuiles.nN .tuile .num{font-size:min(15vw,13vh)}
+.tuiles.nN .tuile{grid-template-rows:auto auto 1fr auto}
+.tuile .num{font-size:min(15vw,13vh)}
 .tuiles.nN .tuile:first-child{grid-column:1/-1;padding:12px 14px}
 .tuiles.nN .tuile:first-child .num{font-size:min(45vw,24vh)}
 @media (max-height:500px){
@@ -92,7 +94,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .tuiles.nN .tuile:first-child .num{font-size:38vh}
   .tuiles.nN .tuile .num{font-size:15vh}
 }
-.tuile{overflow:hidden;background:var(--go);color:var(--go-ink);border-radius:20px;display:grid;grid-template-rows:auto 1fr auto;padding:12px 14px;text-align:left;min-height:150px;position:relative}
+.tuile{overflow:hidden;background:var(--go);color:var(--go-ink);border-radius:20px;display:grid;grid-template-rows:auto auto 1fr auto;padding:12px 14px;text-align:left;min-height:150px;position:relative}
 .tuile .lbl{font:800 14px var(--mono);letter-spacing:.1em;opacity:.75}
 .tuile .num{font-size:96px;font-weight:900;line-height:1;align-self:center;font-variant-numeric:tabular-nums}
 .tuiles.n1 .num{font-size:min(42vw,36vh)}
@@ -142,3 +144,23 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tuile.emp .lbl{color:var(--emp-ink);opacity:1;background:var(--emp);justify-self:start;padding:2px 8px;border-radius:6px}
 .tuile.emp.retard{box-shadow:inset 0 0 0 5px #fff}
 .prepa .chip.emp{background:var(--emp);color:var(--emp-ink)}
+
+/* ================= PLAT / DESSERT ================= */
+.pave .types{grid-column:span 3;display:grid;grid-template-columns:1fr 1fr;grid-gap:8px}
+.pave .types button{height:46px;font-size:17px;font-weight:800;background:var(--panel2);color:var(--muted);border:2px solid var(--line)}
+.pave .types .type-plat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pave .types .type-dessert.on{background:var(--dessert);color:var(--dessert-ink);border-color:var(--dessert)}
+.tag-dessert{display:inline-block;margin-left:6px;background:var(--dessert);color:var(--dessert-ink);font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;vertical-align:1px}
+.tuile .type{justify-self:start;font:900 15px var(--mono);letter-spacing:.08em;border-radius:8px;padding:3px 10px;margin-top:6px}
+.tuile .type.plat{background:rgba(0,0,0,.2);color:inherit}
+.tuile .type.dessert{background:var(--dessert);color:var(--dessert-ink);font-size:18px;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.tuiles.n1 .tuile .type{font-size:22px;padding:4px 14px}
+.prepa .chip small{font-size:12px;font-weight:700}
+.prepa .chip.dessert{box-shadow:inset 0 -4px 0 var(--dessert)}
+.tuiles.nN .tuile:not(:first-child) .type{font-size:12px;padding:1px 7px;margin-top:3px;box-shadow:none}
+.tuiles.nN .tuile:not(:first-child) .pied{font-size:13px}
+@media (max-height:500px){
+  .tuiles.nN .tuile:not(:first-child){padding:6px 10px}
+  .tuiles.nN .tuile:not(:first-child) .num{font-size:12vh}
+  .tuiles.nN .tuile:not(:first-child) .lbl{font-size:11px}
+}
