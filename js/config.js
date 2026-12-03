@@ -31,5 +31,9 @@ var FIREBASE_CONFIG = {
 // mot à toi si tu veux (lettres, chiffres, tirets).
 var SALLE = "chic-et-boheme";
 
-// Après combien de secondes d'attente une table verte passe en alerte rouge
-var ALERTE_SECONDES = 180;
+// Couleur des tuiles selon le temps d'attente au passe :
+//   vert  → de 0 à ORANGE_SECONDES
+//   orange → de ORANGE_SECONDES à ALERTE_SECONDES
+//   rouge (clignote) → au-delà de ALERTE_SECONDES
+var ORANGE_SECONDES = 90;   // 1 min 30
+var ALERTE_SECONDES = 180;  // 3 min

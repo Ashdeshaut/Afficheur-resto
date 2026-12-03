@@ -3,7 +3,7 @@
 Deux pages web qui communiquent :
 
 - **`chef.html`** (iPhone du chef) : il tape la table, puis **En prépa** (orange) ou **PRÊT · Envoyer** (vert). Dans la liste, **Prêt ✓** fait passer une table orange au vert. La touche **À emp.** marque une commande à emporter (numéro facultatif) : elle apparaît en bleu rayé sur l'afficheur.
-- **`afficheur.html`** (vieil iPhone au passe) : les tables vertes en très gros, la plus ancienne d'abord, avec un chrono. La tuile devient rouge après 3 minutes. Le serveur la touche quand il part avec les plats. Les tables en préparation sont listées en bas.
+- **`afficheur.html`** (vieil iPhone au passe) : les tables vertes en très gros, la plus ancienne d'abord, avec un chrono. La tuile est verte pendant 1 min 30, orange jusqu'à 3 min, puis rouge clignotant (réglable dans `js/config.js`). Le serveur la touche quand il part avec les plats. Les tables en préparation sont listées en bas.
 - **Dernière servie** : en haut de l'afficheur et sur l'écran du chef, avec le temps écoulé et les 3 précédentes (en cas de trou de mémoire).
 - **`demo.html`** : les deux écrans côte à côte sur un ordinateur.
 
@@ -67,7 +67,8 @@ En mode démo, les écrans ne communiquent que **dans le même navigateur**. Pou
 |---|---|
 | `FIREBASE_CONFIG` | `null` = mode démo ; l'objet Firebase = mode resto |
 | `SALLE` | nom du « salon » partagé (change-le si tu fais plusieurs installations) |
-| `ALERTE_SECONDES` | délai avant qu'une table verte passe au rouge (180 par défaut) |
+| `ORANGE_SECONDES` | délai avant qu'une tuile passe à l'orange (90 par défaut) |
+| `ALERTE_SECONDES` | délai avant qu'une tuile passe au rouge (180 par défaut) |
 
 ## Limites connues
 

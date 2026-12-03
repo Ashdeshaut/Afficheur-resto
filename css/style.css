@@ -6,6 +6,7 @@
   --ink:#f2f4f5; --muted:#8b969e;
   --go:#22c55e; --go-ink:#04210f;
   --prep:#f59e0b; --prep-ink:#2a1a00;
+  --wait:#fb7a1e; --wait-ink:#2a1200;
   --late:#ef4444;
   --font:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   --mono:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -99,6 +100,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tuile .pied{display:grid;grid-gap:2px;font-weight:700;font-size:16px}
 .tuile .pied small{font-weight:600;font-size:13px;opacity:.75}
 .tuile .ordre{position:absolute;top:10px;right:12px;font:800 15px var(--mono);background:rgba(0,0,0,.18);border-radius:99px;padding:2px 9px}
+.tuile.attente{background:var(--wait);color:var(--wait-ink)}
 .tuile.retard{background:var(--late);color:#fff;animation:pulse 1.2s infinite}
 .tuile.nouveau{animation:flash .9s 3}
 @keyframes pulse{50%{filter:brightness(1.18)}}

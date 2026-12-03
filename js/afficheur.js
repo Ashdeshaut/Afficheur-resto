@@ -53,6 +53,13 @@
   }
 
   // ---------- Rendu ----------
+  // vert < 1:30 < orange < 3:00 < rouge
+  function appliqueNiveau(el, attente) {
+    var s = attente / 1000;
+    el.classList.toggle("attente", s >= ORANGE_SECONDES && s < ALERTE_SECONDES);
+    el.classList.toggle("retard", s >= ALERTE_SECONDES);
+  }
+
   function majTemps() {
     var now = Store.now();
     var il = document.getElementById("ilya"), h = Store.servies();
@@ -60,7 +67,7 @@
     vivants.forEach(function (v) {
       var attente = now - v.since;
       v.txt.textContent = "Prêt depuis " + formatDuree(attente);
-      if (attente > ALERTE_SECONDES * 1000) v.el.classList.add("retard");
+      appliqueNiveau(v.el, attente);
     });
   }
 
@@ -91,7 +98,8 @@
     verts.forEach(function (t, i) {
       var attente = now - t.readyAt;
       var el = document.createElement("button"); el.type = "button";
-      el.className = "tuile" + (attente > ALERTE_SECONDES * 1000 ? " retard" : "") + (nouveaux[t.id] ? " nouveau" : "");
+      el.className = "tuile" + (nouveaux[t.id] ? " nouveau" : "");
+      appliqueNiveau(el, attente);
       el.setAttribute("aria-label", nomTicket(t) + ", toucher quand les plats partent");
       if (t.emporter) el.className += " emp";
 
