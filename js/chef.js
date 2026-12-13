@@ -122,7 +122,7 @@
       b.textContent = (t.status === "pret" ? "Prêt, au passe" : "En préparation");
       if (t.type === "dessert") { var tg = document.createElement("span"); tg.className = "tag-dessert"; tg.textContent = "Dessert"; b.appendChild(tg); }
       st.appendChild(b);
-      var tm = document.createElement("span");
+      var tm = document.createElement("span"); tm.className = "chrono";
       st.appendChild(tm);
       timers.push({ el: tm, since: t.status === "pret" ? t.readyAt : t.createdAt });
 

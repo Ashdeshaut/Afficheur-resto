@@ -9,6 +9,7 @@
   var overlay = document.getElementById("son");
   var dejaVus = null;       // ids verts déjà affichés (pour détecter les nouveaux)
   var vivants = [];         // tuiles affichées, pour mettre à jour les chronos
+  var chronosPrep = [];     // chronos des tables en préparation
   var audio = null;
 
   bindConnection(document.getElementById("conn"));
@@ -64,6 +65,7 @@
     var now = Store.now();
     var il = document.getElementById("ilya"), h = Store.servies();
     if (il && h.length) il.textContent = "il y a " + formatDuree(now - h[0].at);
+    chronosPrep.forEach(function (c) { c.el.textContent = formatDuree(now - c.since); });
     vivants.forEach(function (v) {
       var attente = now - v.since;
       v.txt.textContent = "Prêt depuis " + formatDuree(attente);
@@ -130,6 +132,7 @@
 
     // En préparation
     chips.innerHTML = "";
+    chronosPrep = [];
     if (!prep.length) {
       var r = document.createElement("span"); r.className = "rien"; r.textContent = "aucune";
       chips.appendChild(r);
@@ -137,6 +140,10 @@
     prep.forEach(function (t) {
       var ch = document.createElement("span"); ch.className = "chip" + (t.emporter ? " emp" : ""); ch.textContent = t.emporter ? courtTicket(t) : t.table;
       if (t.type === "dessert") { var dd = document.createElement("small"); dd.textContent = " dessert"; ch.appendChild(dd); ch.className += " dessert"; }
+      var cr = document.createElement("span"); cr.className = "chrono";
+      cr.textContent = formatDuree(now - t.createdAt);
+      ch.appendChild(cr);
+      chronosPrep.push({ el: cr, since: t.createdAt });
       chips.appendChild(ch);
     });
 
