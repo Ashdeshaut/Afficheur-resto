@@ -10,31 +10,23 @@
   var dejaVus = null;       // ids verts déjà affichés (pour détecter les nouveaux)
   var vivants = [];         // tuiles affichées, pour mettre à jour les chronos
   var chronosPrep = [];     // chronos des tables en préparation
-  var audio = null;
+  var sonActive = false;
+  var dernierTest = null;
 
   bindConnection(document.getElementById("conn"));
 
   // ---------- Son (iOS exige un premier toucher) ----------
-  function bip(freq, dur, when) {
-    if (!audio) return;
-    var o = audio.createOscillator(), g = audio.createGain();
-    o.type = "sine"; o.frequency.value = freq;
-    var t = audio.currentTime + (when || 0);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(audio.destination);
-    o.start(t); o.stop(t + dur + 0.05);
+  // La sonnerie et le nombre de répétitions sont choisis par le chef (réglages partagés).
+  function ding() {
+    if (!sonActive) return;
+    var r = Store.reglages();
+    Sons.jouer(r.sonnerie, r.repetitions);
   }
-  function ding() { bip(880, 0.25, 0); bip(1320, 0.35, 0.18); }
 
   document.getElementById("btn-son").addEventListener("click", function () {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      audio = new AC();
-      if (audio.resume) audio.resume();
-      bip(660, 0.15, 0);
-    } catch (e) {}
+    var r = Store.reglages();
+    Sons.deverrouiller(r.sonnerie, 1);
+    sonActive = true;
     overlay.style.display = "none";
     gardeEcranAllume();
   });
@@ -174,7 +166,13 @@
     }
   }
 
-  Store.onChange(function () { rendu(true); });
+  Store.onChange(function () {
+    // Bouton « Tester sur l'afficheur » du chef
+    var t = Store.reglages().test;
+    if (dernierTest !== null && t && t !== dernierTest) ding();
+    dernierTest = t;
+    rendu(true);
+  });
   setInterval(function () { majTemps(); majHeure(); }, 1000);
   majHeure();
   Store.start();

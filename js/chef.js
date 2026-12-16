@@ -149,6 +149,54 @@
     majTemps();
   }
 
+  // ---------- Réglages de la sonnerie ----------
+  var panneau = document.getElementById("reglages");
+  var listeSons = document.getElementById("liste-sons");
+  var segRep = document.getElementById("seg-rep");
+
+  function renduReglages() {
+    var r = Store.reglages();
+    listeSons.innerHTML = "";
+    Sons.liste().forEach(function (s) {
+      var ligne = document.createElement("div");
+      ligne.className = "son-ligne" + (s.id === r.sonnerie ? " on" : "");
+      var choix = document.createElement("button"); choix.type = "button"; choix.className = "son-choix";
+      choix.setAttribute("aria-pressed", s.id === r.sonnerie ? "true" : "false");
+      var b = document.createElement("b"); b.textContent = s.nom;
+      var d = document.createElement("span"); d.textContent = s.desc;
+      choix.appendChild(b); choix.appendChild(d);
+      choix.addEventListener("click", function () {
+        Store.setReglages({ sonnerie: s.id });
+        Sons.jouer(s.id, 1);
+      });
+      var ecoute = document.createElement("button"); ecoute.type = "button"; ecoute.className = "son-ecoute";
+      ecoute.setAttribute("aria-label", "Écouter " + s.nom); ecoute.textContent = "▶";
+      ecoute.addEventListener("click", function () { Sons.jouer(s.id, 1); });
+      ligne.appendChild(choix); ligne.appendChild(ecoute);
+      listeSons.appendChild(ligne);
+    });
+    var bs = segRep.querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) {
+      var on = +bs[i].getAttribute("data-rep") === r.repetitions;
+      bs[i].className = on ? "on" : "";
+      bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  segRep.addEventListener("click", function (e) {
+    var n = e.target.getAttribute && e.target.getAttribute("data-rep");
+    if (n) Store.setReglages({ repetitions: +n });
+  });
+  document.getElementById("btn-reglages").addEventListener("click", function () {
+    panneau.hidden = false; renduReglages();
+  });
+  document.getElementById("fermer-reglages").addEventListener("click", function () { panneau.hidden = true; });
+  panneau.addEventListener("click", function (e) { if (e.target === panneau) panneau.hidden = true; });
+  document.getElementById("tester-aff").addEventListener("click", function () {
+    Store.setReglages({ test: Date.now() });
+    Toast.show("L'afficheur va sonner (s'il a été démarré)");
+  });
+
+  Store.onChange(function () { if (!panneau.hidden) renduReglages(); });
   Store.onChange(rendu);
   setInterval(majTemps, 1000);
   majSaisie();

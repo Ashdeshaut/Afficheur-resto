@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 /* ================= CHEF ================= */
 .chef{display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);height:100%;max-width:520px;margin:0 auto;padding:8px 12px 0;grid-gap:7px}
-.chef header{display:grid;grid-template-columns:1fr auto;align-items:center}
+.chef header{display:grid;grid-template-columns:1fr auto auto;align-items:center;grid-gap:8px}
 .chef h1{font-size:20px;margin:0;font-weight:800}
 .saisie{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:2px 14px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;grid-gap:12px}
 .saisie span{font:700 14px var(--mono);color:var(--muted);letter-spacing:.08em}
@@ -167,3 +167,27 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .tuiles.nN .tuile:not(:first-child) .num{font-size:12vh}
   .tuiles.nN .tuile:not(:first-child) .lbl{font-size:11px}
 }
+
+/* ================= RÉGLAGES SONNERIE ================= */
+.btn-reglages{background:var(--panel2);border-radius:10px;width:40px;height:34px;font-size:18px}
+.reglages{position:fixed;inset:0;z-index:35;background:rgba(5,7,8,.75);display:grid;align-items:end}
+.reglages[hidden]{display:none}
+.panneau{background:var(--panel);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto;display:grid;grid-gap:10px;max-width:560px;width:100%;margin:0 auto}
+.panneau-tete{display:grid;grid-template-columns:1fr auto;align-items:center}
+.panneau h2{margin:0;font-size:20px;font-weight:800}
+.panneau h3{margin:6px 0 0;font:700 12px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.panneau .fermer{background:var(--panel2);border-radius:10px;padding:8px 12px;font-weight:700}
+.panneau .aide{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+.liste-sons{display:grid;grid-gap:6px}
+.son-ligne{display:grid;grid-template-columns:1fr 54px;grid-gap:6px}
+.son-choix{text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:9px 12px;display:grid;grid-gap:1px}
+.son-choix b{font-size:16px}
+.son-choix span{font-size:13px;color:var(--muted)}
+.son-ligne.on .son-choix{border-color:var(--go);background:#173323}
+.son-ligne.on .son-choix b:after{content:"  ✓";color:var(--go)}
+.son-ecoute{background:var(--panel2);border-radius:12px;font-size:20px;color:var(--ink)}
+.son-ecoute:active,.son-choix:active{background:#39424a}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:6px}
+.seg button{background:var(--panel2);border:2px solid var(--line);border-radius:10px;height:42px;font-weight:700}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tester-aff{background:var(--go);color:var(--go-ink);font-weight:800;font-size:17px;border-radius:12px;height:50px;margin-top:4px}

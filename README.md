@@ -9,6 +9,8 @@ Deux pages web qui communiquent :
 
 Chaque action a un bouton **Annuler** pendant 5 secondes.
 
+**Sonnerie** : sur l'écran du chef, la cloche 🔔 en haut ouvre les réglages. On y choisit parmi 6 sonneries (Ding-dong, Cloche de comptoir, Bip bip bip, Carillon, Alarme, Klaxon), le nombre de répétitions (1 à 3), et on peut faire sonner l'afficheur pour tester. Le choix est partagé : l'afficheur l'applique tout seul.
+
 ---
 
 ## 1. Tester tout de suite (mode démo)
@@ -57,7 +59,7 @@ En mode démo, les écrans ne communiquent que **dans le même navigateur**. Pou
 
 **Vieil iPhone (afficheur)** : même chose avec `…/passe-plat/afficheur.html`, ce qui donne l'icône verte « Passe ». Ensuite :
 - **Réglages → Luminosité et affichage → Verrouillage auto. → Jamais**, et laisse-le branché sur secteur.
-- Désactive le **mode silencieux** (bouton sur le côté), sinon iOS coupe le bip.
+- Mets le **volume au maximum**. La sonnerie passe normalement même en mode silencieux, mais le volume de l'iPhone compte.
 - À chaque ouverture, touche **Démarrer l'afficheur** : iOS exige un toucher pour autoriser le son.
 - Optionnel : **Réglages → Accessibilité → Accès guidé** bloque l'iPhone dans l'appli, pour que personne ne la quitte par erreur.
 

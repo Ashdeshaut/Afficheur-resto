@@ -11,7 +11,7 @@
 var Store = (function () {
   var listeners = [];
   var connListeners = [];
-  var state = { tickets: {}, historique: {} };
+  var state = { tickets: {}, historique: {}, reglages: {} };
   var HISTO_MAX = 10;
   var connected = false;
   var offset = 0; // décalage horloge serveur (Firebase)
@@ -25,7 +25,7 @@ var Store = (function () {
   }
   function normalize(v) {
     v = v || {};
-    return { tickets: v.tickets || {}, historique: v.historique || {} };
+    return { tickets: v.tickets || {}, historique: v.historique || {}, reglages: v.reglages || {} };
   }
   // clés de l'historique, de la plus ancienne à la plus récente
   function oldest(h) {
@@ -78,6 +78,10 @@ var Store = (function () {
       this.write();
       return hk;
     },
+    setReglages: function (r) {
+      for (var k in r) if (r.hasOwnProperty(k)) state.reglages[k] = r[k];
+      this.write();
+    },
     restore: function (id, ticket, hk) {
       state.tickets[id] = ticket;
       if (hk) delete state.historique[hk];
@@ -127,6 +131,9 @@ var Store = (function () {
       this.base.update(up);
       return hk;
     },
+    setReglages: function (r) {
+      this.base.child("reglages").update(r);
+    },
     restore: function (id, ticket, hk) {
       var up = {};
       up["tickets/" + id] = ticket;
@@ -175,6 +182,11 @@ var Store = (function () {
     setStatus: function (id, status) { if (engine) engine.setStatus(id, status); },
     remove: function (id, servie) { return engine ? engine.remove(id, servie) : null; },
     restore: function (id, ticket, hk) { if (engine) engine.restore(id, ticket, hk); },
+    setReglages: function (r) { if (engine) engine.setReglages(r); },
+    reglages: function () {
+      var r = state.reglages || {};
+      return { sonnerie: r.sonnerie || "dingdong", repetitions: r.repetitions || 2, test: r.test || 0 };
+    },
     // Tables servies, la plus récente d'abord
     servies: function () {
       var h = state.historique;
